@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Elfan AI Academy Design System - Dark Modern Theme */
+
+@layer base {
+  :root {
+    --background: 230 25% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 25% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 25% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 230 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 20% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 262 60% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 20% 22%;
+    --input: 230 20% 18%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom Colors */
+    --violet: 262 83% 58%;
+    --violet-glow: 262 83% 68%;
+    --blue: 220 90% 56%;
+    --blue-glow: 220 90% 66%;
+    --pink: 330 80% 60%;
+    --cyan: 180 70% 50%;
+    --success: 142 76% 36%;
+    --success-foreground: 142 76% 90%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(220 90% 56%));
+    --gradient-hero: linear-gradient(180deg, hsl(230 25% 8%) 0%, hsl(262 40% 15%) 50%, hsl(230 25% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(230 25% 14%) 0%, hsl(230 25% 10%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(262 83% 58% / 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 60px -15px hsl(262 83% 58% / 0.5);
+    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.5);
+    --shadow-button: 0 4px 20px -4px hsl(262 83% 58% / 0.4);
+
+    --sidebar-background: 230 25% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 230 25% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 20% 22%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 230 25% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 25% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 25% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 230 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 20% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 262 60% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 20% 22%;
+    --input: 230 20% 18%;
+    --ring: 262 83% 58%;
+    
+    --sidebar-background: 230 25% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 230 25% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 20% 22%;
+    --sidebar-ring: 262 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+  
+  .card-animated {
+    box-shadow: 
+      0 0 0 1px hsl(var(--border) / 0.1),
+      0 4px 6px -1px hsl(0 0% 0% / 0.3),
+      0 10px 20px -5px hsl(0 0% 0% / 0.4),
+      0 20px 40px -10px hsl(var(--primary) / 0.15),
+      0 0 60px -20px hsl(var(--primary) / 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-animated:hover {
+    box-shadow: 
+      0 0 0 1px hsl(var(--border) / 0.2),
+      0 8px 12px -2px hsl(0 0% 0% / 0.35),
+      0 16px 32px -8px hsl(0 0% 0% / 0.45),
+      0 24px 48px -12px hsl(var(--primary) / 0.2),
+      0 0 80px -20px hsl(var(--primary) / 0.4);
+    transform: translateY(-4px);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-[hsl(var(--violet))] via-[hsl(var(--blue))] to-[hsl(var(--pink))] bg-clip-text text-transparent;
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .floating-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
+    @apply bg-card/90 border border-border/50 backdrop-blur-sm shadow-lg;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .form-section {
+    @apply space-y-6 p-6 rounded-xl bg-secondary/30 border border-border/30;
+    transition: all 0.3s ease;
+  }
+  
+  .form-section:hover {
+    @apply bg-secondary/40;
+  }
+
+  .form-section-title {
+    @apply text-lg font-semibold text-foreground flex items-center gap-2 mb-4;
+  }
+  
+  /* Step Content Animations */
+  .step-content-wrapper {
+    position: relative;
+    min-height: 400px;
+  }
+  
+  .step-content {
+    animation: stepFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  @keyframes stepFadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+  
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite 1s;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .btn-gradient {
+    @apply relative inline-flex items-center justify-center px-6 py-3 font-semibold text-white rounded-lg overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(280 70% 50%) 50%, hsl(262 83% 58%) 100%);
+    background-size: 200% 100%;
+    box-shadow: 0 4px 24px -4px hsl(262 83% 58% / 0.5);
+  }
+
+  .btn-gradient:hover {
+    background-position: 100% 0;
+    box-shadow: 0 8px 32px -4px hsl(262 83% 58% / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-gradient:active {
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
